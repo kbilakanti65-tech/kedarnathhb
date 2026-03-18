@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kedarnath Bilakanti — GTM Specialist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f11;
+    --surface: #16181c;
+    --surface2: #1e2026;
+    --gold: #c9922a;
+    --gold-light: #e8b04a;
+    --gold-dim: rgba(201,146,42,0.15);
+    --text: #e8e6e0;
+    --muted: #888580;
+    --border: rgba(255,255,255,0.07);
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'Instrument Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── GRAIN OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; opacity: 0.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(14,15,17,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-head);
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: 0.5px;
+    color: var(--text);
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 36px; }
+
+  .nav-links a {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Decorative grid lines */
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,146,42,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,146,42,0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+
+  /* Gold orb glow */
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,146,42,0.08) 0%, transparent 70%);
+    top: -100px; right: -100px;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,146,42,0.3);
+    padding: 6px 14px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  h1 {
+    font-family: var(--font-head);
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 .line2 { color: var(--gold); }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.65;
+    margin-bottom: 48px;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: #0e0f11;
+    padding: 14px 28px;
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    padding: 14px 28px;
+    font-family: var(--font-head);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 40px 48px;
+    position: relative; z-index: 1;
+  }
+
+  .stats-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .stat {
+    padding: 0 40px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .stat:first-child { padding-left: 0; }
+  .stat:last-child { border-right: none; }
+
+  .stat-num {
+    font-family: var(--font-head);
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 96px 48px;
+    position: relative; z-index: 1;
+  }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .section-tag {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+
+  .section-tag::after {
+    content: ''; flex: none; width: 40px; height: 1px; background: var(--gold);
+  }
+
+  h2 {
+    font-family: var(--font-head);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 48px;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 17px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    line-height: 1.8;
+  }
+
+  .about-text p strong { color: var(--text); font-weight: 500; }
+
+  .about-facts { display: flex; flex-direction: column; gap: 16px; }
+
+  .fact-row {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--gold);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .fact-row:hover { background: var(--surface2); border-left-color: var(--gold-light); }
+
+  .fact-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+
+  .fact-content label {
+    display: block;
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 3px;
+  }
+
+  .fact-content span { font-size: 14px; color: var(--text); }
+
+  /* ── EXPERIENCE ── */
+  .exp-list { display: flex; flex-direction: column; gap: 2px; }
+
+  .exp-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .exp-item:hover { border-color: rgba(201,146,42,0.3); }
+
+  .exp-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    padding: 28px 32px;
+    cursor: pointer;
+    gap: 20px;
+  }
+
+  .exp-role {
+    font-family: var(--font-head);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .exp-company { font-size: 14px; color: var(--gold); }
+
+  .exp-period {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .exp-body {
+    padding: 0 32px 28px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+
+  .exp-bullet {
+    display: flex; gap: 12px;
+    font-size: 14px; color: var(--muted); line-height: 1.6;
+  }
+
+  .exp-bullet::before {
+    content: '—'; color: var(--gold); flex-shrink: 0; margin-top: 1px;
+  }
+
+  .exp-bullet strong { color: var(--text); font-weight: 500; }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .skill-card:hover { border-color: rgba(201,146,42,0.4); transform: translateY(-3px); }
+
+  .skill-icon {
+    width: 40px; height: 40px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,146,42,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .skill-title {
+    font-family: var(--font-head);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .tag {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* ── LANGUAGES ── */
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .lang-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px 20px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+
+  .lang-card:hover { border-color: rgba(201,146,42,0.3); }
+
+  .lang-name {
+    font-family: var(--font-head);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .lang-level {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .lang-note { font-size: 12px; color: var(--muted); }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .contact-left h2 { margin-bottom: 16px; }
+
+  .contact-left p {
+    font-size: 16px; color: var(--muted); margin-bottom: 32px; line-height: 1.7;
+  }
+
+  .contact-links { display: flex; flex-direction: column; gap: 14px; }
+
+  .contact-link {
+    display: flex; align-items: center; gap: 16px;
+    padding: 16px 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+
+  .contact-link:hover { border-color: var(--gold); }
+
+  .contact-link-icon {
+    width: 36px; height: 36px;
+    background: var(--gold-dim);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+
+  .contact-link-text label {
+    display: block;
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 2px; cursor: pointer;
+  }
+
+  .contact-link-text span { font-size: 14px; color: var(--text); }
+
+  .availability {
+    padding: 32px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+  }
+
+  .avail-head {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-head);
+    font-size: 18px; font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .avail-dot {
+    width: 10px; height: 10px;
+    background: #4caf88;
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+
+  .avail-detail { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  .avail-detail strong { color: var(--text); font-weight: 500; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 24px 48px;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    position: relative; z-index: 1;
+  }
+
+  footer span {
+    font-size: 12px; letter-spacing: 1px; color: var(--muted);
+  }
+
+  footer strong { color: var(--gold); font-style: normal; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 60px; }
+    section { padding: 64px 24px; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .stat { border-right: none; padding: 0; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .lang-grid { grid-template-columns: repeat(2, 1fr); }
+    footer { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">K<span>.</span>Bilakanti</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Available for Remote Roles · Globally</div>
+    <h1>
+      Kedarnath<br>
+      <span class="line2">Bilakanti</span>
+    </h1>
+    <p class="hero-sub">
+      <strong>Go-To-Market Specialist</strong> who built pipeline, ran outreach, and grew retention by <strong>40%+</strong> — solo, from scratch, with no playbook. Based in Hyderabad. UK-trained. Ready now.
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get in Touch</a>
+      <a href="#experience" class="btn-outline">See My Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat reveal">
+      <div class="stat-num">40%+</div>
+      <div class="stat-label">Retention lift delivered</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">3 yrs</div>
+      <div class="stat-label">GTM & growth experience</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">UK</div>
+      <div class="stat-label">Work experience — Arc Hospitality</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Languages spoken</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-tag">Who I am</div>
+    <h2>Operator. Experimenter.<br>Growth builder.</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm not a strategist who lives in decks. I'm the person who <strong>actually runs the campaigns</strong> — builds the sequences, tests the messaging, tracks the numbers, and cuts what isn't working.</p>
+        <p>For three years I ran the entire growth function of a business solo. No manager, no team, no safety net. I figured it out as I went — and the results were real: <strong>40%+ retention growth</strong>, outreach systems that ran for two years, and a GTM strategy built from nothing.</p>
+        <p>Before that I worked on the ground in the <strong>UK with Arc Hospitality</strong> — which means I know how British and American businesses operate, I'm comfortable in those environments, and remote work is just how I work.</p>
+        <p>Right now I'm building in <strong>Apollo.io and Clay</strong> — running sequences, enriching ICPs, testing cold email. Ready to bring that energy to a B2B SaaS team that needs someone who executes first and asks questions second.</p>
+      </div>
+      <div class="about-facts">
+        <div class="fact-row reveal">
+          <span class="fact-icon">📍</span>
+          <div class="fact-content">
+            <label>Location</label>
+            <span>Hyderabad, India — Open to Remote Globally</span>
+          </div>
+        </div>
+        <div class="fact-row reveal">
+          <span class="fact-icon">🎓</span>
+          <div class="fact-content">
+            <label>Education</label>
+            <span>MSc International Business Management — Liverpool John Moores University, UK</span>
+          </div>
+        </div>
+        <div class="fact-row reveal">
+          <span class="fact-icon">🇬🇧</span>
+          <div class="fact-content">
+            <label>UK Experience</label>
+            <span>2+ years working in the UK — Arc Hospitality Recruitment Solutions</span>
+          </div>
+        </div>
+        <div class="fact-row reveal">
+          <span class="fact-icon">🛠️</span>
+          <div class="fact-content">
+            <label>Currently Building</label>
+            <span>Apollo.io sequences · Clay ICP workflows · Data Science at IIT Roorkee</span>
+          </div>
+        </div>
+        <div class="fact-row reveal">
+          <span class="fact-icon">⚡</span>
+          <div class="fact-content">
+            <label>Availability</label>
+            <span>Immediate start — full-time or part-time remote</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-inner">
+    <div class="section-tag">Where I've worked</div>
+    <h2>Experience</h2>
+    <div class="exp-list">
+
+      <div class="exp-item reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Business Operations & Growth Strategist</div>
+            <div class="exp-company">Bilakanti Jewellers</div>
+          </div>
+          <div class="exp-period">May 2023 – Jan 2026</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-bullet">Rebuilt the entire GTM from scratch — new ICP, new messaging, new loyalty structure. <strong>Retention went up 40%+. Revenue per client improved.</strong></div>
+          <div class="exp-bullet">Built multi-step outreach sequences using no-code automation — personalised messaging at every touchpoint. At peak, <strong>30–40% response rate</strong> and 8–10 follow-up conversations booked per week.</div>
+          <div class="exp-bullet">Tested 4+ messaging variants across WhatsApp, in-person, and referral channels to find what actually converted. Dropped what didn't work, doubled down on what did.</div>
+          <div class="exp-bullet">Tracked open rates, response rates, and conversion weekly using <strong>Google Analytics</strong> and a custom dashboard — data reviews every week, not every quarter.</div>
+          <div class="exp-bullet">No team, no manager, no playbook. Owned GTM, ops, vendor relationships, and marketing decisions solo for nearly three years.</div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Operations Associate & Team Lead</div>
+            <div class="exp-company">Arc Hospitality Recruitment Solutions, UK</div>
+          </div>
+          <div class="exp-period">Dec 2020 – Jan 2023</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-bullet">Moved to the UK and was <strong>fully operational within weeks</strong> — different culture, different pace, different standards. Adapted fast.</div>
+          <div class="exp-bullet">Managed high-volume consumer operations under SLA pressure — learned that communication and follow-through are what keep things from falling apart.</div>
+          <div class="exp-bullet"><strong>Trained and mentored 8–15 new hires</strong> independently — took ownership in a high-pressure, high-turnover environment.</div>
+          <div class="exp-bullet">Used Slack, Zoom, and Google Workspace daily in a UK office — remote-first working is not new to me.</div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div class="exp-header">
+          <div>
+            <div class="exp-role">Core Intern — IoT & Product Development</div>
+            <div class="exp-company">Signer Tech</div>
+          </div>
+          <div class="exp-period">May 2019 – Aug 2019</div>
+        </div>
+        <div class="exp-body">
+          <div class="exp-bullet">Built a mobile-controlled rover from scratch with no prior robotics knowledge. Figured it out.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-tag">What I bring</div>
+    <h2>Skills & Tools</h2>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">🎯</div>
+        <div class="skill-title">GTM & Growth</div>
+        <div class="skill-tags">
+          <span class="tag">ICP Targeting</span>
+          <span class="tag">Pipeline Building</span>
+          <span class="tag">0→1 GTM</span>
+          <span class="tag">Campaign Strategy</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📤</div>
+        <div class="skill-title">Outbound</div>
+        <div class="skill-tags">
+          <span class="tag">Apollo.io</span>
+          <span class="tag">Clay</span>
+          <span class="tag">Cold Email</span>
+          <span class="tag">LinkedIn Outreach</span>
+          <span class="tag">Cold Calling</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📥</div>
+        <div class="skill-title">Inbound</div>
+        <div class="skill-tags">
+          <span class="tag">SEO Basics</span>
+          <span class="tag">Content Distribution</span>
+          <span class="tag">LinkedIn</span>
+          <span class="tag">Reddit</span>
+          <span class="tag">X / Twitter</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📊</div>
+        <div class="skill-title">Analytics</div>
+        <div class="skill-tags">
+          <span class="tag">Google Analytics</span>
+          <span class="tag">Campaign Tracking</span>
+          <span class="tag">Dashboards</span>
+          <span class="tag">Spreadsheets</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🔧</div>
+        <div class="skill-title">CRM & MarTech</div>
+        <div class="skill-tags">
+          <span class="tag">HubSpot</span>
+          <span class="tag">No-Code Automation</span>
+          <span class="tag">Notion</span>
+          <span class="tag">Figma</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🤝</div>
+        <div class="skill-title">Remote Collab</div>
+        <div class="skill-tags">
+          <span class="tag">Slack</span>
+          <span class="tag">Zoom</span>
+          <span class="tag">Google Workspace</span>
+          <span class="tag">Asana</span>
+          <span class="tag">UK / US Norms</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section style="padding-top: 0; padding-bottom: 96px;">
+  <div class="section-inner">
+    <div class="section-tag">Languages</div>
+    <h2>I speak four languages</h2>
+    <div class="lang-grid">
+      <div class="lang-card reveal">
+        <div class="lang-name">Telugu</div>
+        <div class="lang-level">Native</div>
+        <div class="lang-note">Mother tongue</div>
+      </div>
+      <div class="lang-card reveal">
+        <div class="lang-name">English</div>
+        <div class="lang-level">Professional</div>
+        <div class="lang-note">UK work experience · Business fluent</div>
+      </div>
+      <div class="lang-card reveal">
+        <div class="lang-name">Hindi</div>
+        <div class="lang-level">Professional</div>
+        <div class="lang-note">Full spoken & written fluency</div>
+      </div>
+      <div class="lang-card reveal">
+        <div class="lang-name">French</div>
+        <div class="lang-level">Beginner</div>
+        <div class="lang-note">Currently learning</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-left">
+        <div class="section-tag">Let's talk</div>
+        <h2>Open to the right opportunity</h2>
+        <p>Remote GTM roles, growth positions, and demand generation work — full-time or part-time. I move fast, I'm available now, and I don't need a long ramp-up.</p>
+        <div class="contact-links">
+          <a href="mailto:kbilakanti65@gmail.com" class="contact-link">
+            <div class="contact-link-icon">✉️</div>
+            <div class="contact-link-text">
+              <label>Email</label>
+              <span>kbilakanti65@gmail.com</span>
+            </div>
+          </a>
+          <a href="tel:+918498856478" class="contact-link">
+            <div class="contact-link-icon">📱</div>
+            <div class="contact-link-text">
+              <label>Phone / WhatsApp</label>
+              <span>+91 84988 56478</span>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/kedarnath-bilakanti" target="_blank" class="contact-link">
+            <div class="contact-link-icon">💼</div>
+            <div class="contact-link-text">
+              <label>LinkedIn</label>
+              <span>linkedin.com/in/kedarnath-bilakanti</span>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="availability reveal">
+          <div class="avail-head">
+            <div class="avail-dot"></div>
+            Available for immediate start
+          </div>
+          <div class="avail-detail">
+            <strong>Location:</strong> Hyderabad, India<br>
+            <strong>Work type:</strong> Remote only (open globally)<br>
+            <strong>Timezone:</strong> IST (UTC+5:30) — flexible overlap with UK &amp; US<br>
+            <strong>Notice period:</strong> None — can start right away<br><br>
+            Full-time (40 hrs/week) or part-time (20 hrs/week) — both considered.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 <strong>Kedarnath Bilakanti</strong> — GTM Specialist</span>
+  <span>Hyderabad, India · Open to Remote Globally</span>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
